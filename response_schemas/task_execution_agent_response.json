@@ -1,0 +1,44 @@
+{
+  "agent_name": "Task Execution Agent",
+  "agent_id": "69a292dd00b22915dd81e1f4",
+  "description": "Executes user-approved actions from the Daily Plan - sends emails, books/reschedules calendar events, and prepares the daily agenda email",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "execution_summary": "string",
+      "actions_completed": [
+        {
+          "action_type": "string",
+          "description": "string",
+          "status": "string",
+          "details": "string",
+          "error_message": "string"
+        }
+      ],
+      "total_actions": "number",
+      "successful_actions": "number",
+      "failed_actions": "number",
+      "pending_actions": "number"
+    }
+  },
+  "example_response": {
+    "result": {
+      "execution_summary": "sample string",
+      "actions_completed": [
+        {
+          "action_type": "sample string",
+          "description": "sample string",
+          "status": "sample string",
+          "details": "sample string",
+          "error_message": "sample string"
+        }
+      ],
+      "total_actions": 0,
+      "successful_actions": 0,
+      "failed_actions": 0,
+      "pending_actions": 0
+    }
+  }
+}

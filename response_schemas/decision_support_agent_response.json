@@ -1,0 +1,44 @@
+{
+  "agent_name": "Decision Support Agent",
+  "agent_id": "69a2929642fb78f6798a6c10",
+  "description": "Ranks the user's pending tasks and decisions by predicted effectiveness based on time-of-day alignment, cognitive load, and general productivity research",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "ranked_tasks": [
+        {
+          "rank": "number",
+          "task_name": "string",
+          "predicted_effectiveness_percent": "number",
+          "optimal_time": "string",
+          "cognitive_load": "string",
+          "reasoning": "string",
+          "estimated_duration": "string"
+        }
+      ],
+      "execution_order": ["string"],
+      "productivity_tips": ["string"],
+      "decision_summary": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "ranked_tasks": [
+        {
+          "rank": 0,
+          "task_name": "sample string",
+          "predicted_effectiveness_percent": 0,
+          "optimal_time": "sample string",
+          "cognitive_load": "sample string",
+          "reasoning": "sample string",
+          "estimated_duration": "sample string"
+        }
+      ],
+      "execution_order": ["sample string"],
+      "productivity_tips": ["sample string"],
+      "decision_summary": "sample string"
+    }
+  }
+}

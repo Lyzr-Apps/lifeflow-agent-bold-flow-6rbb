@@ -1,0 +1,54 @@
+{
+  "agent_name": "Time Optimization Agent",
+  "agent_id": "69a292addd5a942ec2a6e724",
+  "description": "Analyzes the user's current calendar events, detects overload or idle gaps, and produces a dynamically rearranged schedule prioritizing high-focus work during peak energy windows",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "optimized_schedule": [
+        {
+          "time_slot": "string",
+          "event_name": "string",
+          "event_type": "string",
+          "is_modified": "boolean",
+          "modification_reason": "string"
+        }
+      ],
+      "schedule_summary": "string",
+      "conflicts_detected": ["string"],
+      "focus_blocks": [
+        {
+          "start_time": "string",
+          "end_time": "string",
+          "focus_type": "string"
+        }
+      ],
+      "idle_gaps_filled": ["string"]
+    }
+  },
+  "example_response": {
+    "result": {
+      "optimized_schedule": [
+        {
+          "time_slot": "sample string",
+          "event_name": "sample string",
+          "event_type": "sample string",
+          "is_modified": false,
+          "modification_reason": "sample string"
+        }
+      ],
+      "schedule_summary": "sample string",
+      "conflicts_detected": ["sample string"],
+      "focus_blocks": [
+        {
+          "start_time": "sample string",
+          "end_time": "sample string",
+          "focus_type": "sample string"
+        }
+      ],
+      "idle_gaps_filled": ["sample string"]
+    }
+  }
+}

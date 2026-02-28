@@ -1,0 +1,98 @@
+{
+  "agent_name": "Life Optimization Manager",
+  "agent_id": "69a292c9dd5a942ec2a6e728",
+  "description": "Coordinates the Time, Health, and Decision sub-agents, aggregates their outputs into a unified Daily Plan with schedule, break suggestions, and ranked task priorities",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "daily_plan_summary": "string",
+      "productivity_score": "number",
+      "optimized_timeline": [
+        {
+          "time_slot": "string",
+          "activity": "string",
+          "type": "string",
+          "source_agent": "string",
+          "priority": "string",
+          "notes": "string"
+        }
+      ],
+      "wellness_insertions": [
+        {
+          "time": "string",
+          "activity": "string",
+          "duration": "string",
+          "reason": "string"
+        }
+      ],
+      "task_rankings": [
+        {
+          "rank": "number",
+          "task": "string",
+          "effectiveness_percent": "number",
+          "recommended_time": "string",
+          "cognitive_load": "string"
+        }
+      ],
+      "action_items": [
+        {
+          "action_type": "string",
+          "description": "string",
+          "details": "string",
+          "requires_approval": "boolean"
+        }
+      ],
+      "energy_forecast": "string",
+      "key_recommendations": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "result": {
+      "daily_plan_summary": "sample string",
+      "productivity_score": 0,
+      "optimized_timeline": [
+        {
+          "time_slot": "sample string",
+          "activity": "sample string",
+          "type": "sample string",
+          "source_agent": "sample string",
+          "priority": "sample string",
+          "notes": "sample string"
+        }
+      ],
+      "wellness_insertions": [
+        {
+          "time": "sample string",
+          "activity": "sample string",
+          "duration": "sample string",
+          "reason": "sample string"
+        }
+      ],
+      "task_rankings": [
+        {
+          "rank": 0,
+          "task": "sample string",
+          "effectiveness_percent": 0,
+          "recommended_time": "sample string",
+          "cognitive_load": "sample string"
+        }
+      ],
+      "action_items": [
+        {
+          "action_type": "sample string",
+          "description": "sample string",
+          "details": "sample string",
+          "requires_approval": false
+        }
+      ],
+      "energy_forecast": "sample string",
+      "key_recommendations": [
+        "sample string"
+      ]
+    }
+  }
+}

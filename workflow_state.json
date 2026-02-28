@@ -1,0 +1,80 @@
+{
+  "agents": {
+    "Life Optimization Manager": {
+      "agent_id": "69a292c9dd5a942ec2a6e728",
+      "agent_type": "manager",
+      "provider": "OpenAI",
+      "model": "gpt-5.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "69a292addd5a942ec2a6e724",
+        "69a29296dd5a942ec2a6e720",
+        "69a2929642fb78f6798a6c10"
+      ],
+      "tools": [],
+      "trigger": "Optimize My Day",
+      "response_schema": "response_schemas/life_optimization_manager_response.json"
+    },
+    "Time Optimization Agent": {
+      "agent_id": "69a292addd5a942ec2a6e724",
+      "agent_type": "sub-agent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "managed_by": "69a292c9dd5a942ec2a6e728",
+      "tools": [
+        "GOOGLECALENDAR_LIST_CALENDARS",
+        "GOOGLECALENDAR_LIST_EVENTS",
+        "GOOGLECALENDAR_FIND_FREE_SLOTS"
+      ],
+      "trigger": "Auto (via Manager)",
+      "response_schema": "response_schemas/time_optimization_agent_response.json"
+    },
+    "Health & Energy Agent": {
+      "agent_id": "69a29296dd5a942ec2a6e720",
+      "agent_type": "sub-agent",
+      "provider": "Anthropic",
+      "model": "claude-sonnet-4-5",
+      "temperature": 0.4,
+      "top_p": 1,
+      "managed_by": "69a292c9dd5a942ec2a6e728",
+      "tools": [],
+      "trigger": "Auto (via Manager)",
+      "response_schema": "response_schemas/health_energy_agent_response.json"
+    },
+    "Decision Support Agent": {
+      "agent_id": "69a2929642fb78f6798a6c10",
+      "agent_type": "sub-agent",
+      "provider": "Perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_by": "69a292c9dd5a942ec2a6e728",
+      "tools": [],
+      "trigger": "Auto (via Manager)",
+      "response_schema": "response_schemas/decision_support_agent_response.json"
+    },
+    "Task Execution Agent": {
+      "agent_id": "69a292dd00b22915dd81e1f4",
+      "agent_type": "independent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": [
+        "GMAIL_SEND_EMAIL",
+        "GOOGLECALENDAR_CREATE_EVENT",
+        "GOOGLECALENDAR_UPDATE_EVENT"
+      ],
+      "trigger": "Execute Actions",
+      "response_schema": "response_schemas/task_execution_agent_response.json"
+    }
+  },
+  "workflow_pattern": "manager-subagent-hybrid",
+  "total_agents": 5,
+  "manager_agent_id": "69a292c9dd5a942ec2a6e728",
+  "primary_agent_id": "69a292c9dd5a942ec2a6e728",
+  "independent_agents": ["69a292dd00b22915dd81e1f4"]
+}

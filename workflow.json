@@ -1,0 +1,112 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Daily Check-In",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "manager_agent",
+      "type": "Agent",
+      "label": "Life Optimization Manager",
+      "nodeCategory": "agent",
+      "agent_id": "69a292c9dd5a942ec2a6e728",
+      "provider": "OpenAI",
+      "model": "gpt-5.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "69a292addd5a942ec2a6e724",
+        "69a29296dd5a942ec2a6e720",
+        "69a2929642fb78f6798a6c10"
+      ]
+    },
+    {
+      "id": "time_agent",
+      "type": "Agent",
+      "label": "Time Optimization Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a292addd5a942ec2a6e724",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": [
+        "GOOGLECALENDAR_LIST_CALENDARS",
+        "GOOGLECALENDAR_LIST_EVENTS",
+        "GOOGLECALENDAR_FIND_FREE_SLOTS"
+      ]
+    },
+    {
+      "id": "health_agent",
+      "type": "Agent",
+      "label": "Health & Energy Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a29296dd5a942ec2a6e720",
+      "provider": "Anthropic",
+      "model": "claude-sonnet-4-5",
+      "temperature": 0.4,
+      "top_p": 1
+    },
+    {
+      "id": "decision_agent",
+      "type": "Agent",
+      "label": "Decision Support Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a2929642fb78f6798a6c10",
+      "provider": "Perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.3,
+      "top_p": 1
+    },
+    {
+      "id": "task_agent",
+      "type": "Agent",
+      "label": "Task Execution Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a292dd00b22915dd81e1f4",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": [
+        "GMAIL_SEND_EMAIL",
+        "GOOGLECALENDAR_CREATE_EVENT",
+        "GOOGLECALENDAR_UPDATE_EVENT"
+      ]
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Daily Plan & Execution Results",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "manager_agent"
+    },
+    {
+      "source": "manager_agent",
+      "target": "time_agent"
+    },
+    {
+      "source": "manager_agent",
+      "target": "health_agent"
+    },
+    {
+      "source": "manager_agent",
+      "target": "decision_agent"
+    },
+    {
+      "source": "manager_agent",
+      "target": "task_agent"
+    },
+    {
+      "source": "task_agent",
+      "target": "output_node"
+    }
+  ]
+}

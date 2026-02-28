@@ -1,0 +1,66 @@
+{
+  "agent_name": "Health & Energy Agent",
+  "agent_id": "69a29296dd5a942ec2a6e720",
+  "description": "Evaluates user-reported sleep, mood, and energy data against known productivity patterns to generate personalized break schedules, hydration reminders, and meal timing recommendations",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "wellness_score": "number",
+      "energy_forecast": "string",
+      "break_schedule": [
+        {
+          "time": "string",
+          "activity": "string",
+          "duration_minutes": "number",
+          "priority": "string"
+        }
+      ],
+      "hydration_plan": [
+        {
+          "time": "string",
+          "reminder": "string"
+        }
+      ],
+      "meal_timing": [
+        {
+          "time": "string",
+          "meal_type": "string",
+          "suggestion": "string"
+        }
+      ],
+      "wellness_tips": ["string"],
+      "alerts": ["string"]
+    }
+  },
+  "example_response": {
+    "result": {
+      "wellness_score": 0,
+      "energy_forecast": "sample string",
+      "break_schedule": [
+        {
+          "time": "sample string",
+          "activity": "sample string",
+          "duration_minutes": 0,
+          "priority": "sample string"
+        }
+      ],
+      "hydration_plan": [
+        {
+          "time": "sample string",
+          "reminder": "sample string"
+        }
+      ],
+      "meal_timing": [
+        {
+          "time": "sample string",
+          "meal_type": "sample string",
+          "suggestion": "sample string"
+        }
+      ],
+      "wellness_tips": ["sample string"],
+      "alerts": ["sample string"]
+    }
+  }
+}
